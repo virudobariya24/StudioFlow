@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}User Panel | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="panel-banner">
+    <div>
+        <span class="badge badge-blue">User Panel</span>
+        <h1>Welcome to your StudioFlow Panel</h1>
+        <p>
+            {% if user.is_authenticated %}
+                Signed in as <strong>{{ user.username }}</strong>. Manage your studio bookings and explore services.
+            {% else %}
+                Viewing guest workspace. Browse services, check specialists, or submit an appointment request.
+            {% endif %}
+        </p>
+    </div>
+    <div class="hero-actions">
+        <a href="{% url 'appointments:index' %}" class="btn btn-primary">New Appointment</a>
+        <a href="{% url 'services:list' %}" class="btn btn-outline">Browse Services</a>
+    </div>
+</section>
+
+<section class="two-col-grid">
+    <article class="card">
+        <h2>Upcoming Sessions</h2>
+        <ul class="panel-list">
+            {% for session in upcoming_sessions %}
+                <li>
+                    <div>
+                        <strong>{{ session.title }}</strong><br>
+                        <small>{{ session.date }} &middot; {{ session.specialist }}</small>
+                    </div>
+                    <span class="badge {% if session.status == 'Confirmed' %}badge-green{% endif %}">
+                        {{ session.status }}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <article class="card">
+        <h2>Quick Actions</h2>
+        <ul class="panel-list">
+            <li>
+                <span>Book a new studio slot</span>
+                <a href="{% url 'appointments:index' %}" class="btn btn-outline">Book</a>
+            </li>
+            <li>
+                <span>Compare studio packages</span>
+                <a href="{% url 'services:list' %}" class="btn btn-outline">Services</a>
+            </li>
+            <li>
+                <span>View available specialists</span>
+                <a href="{% url 'staff:list' %}" class="btn btn-outline">Staff</a>
+            </li>
+        </ul>
+    </article>
+</section>
+{% endblock %}

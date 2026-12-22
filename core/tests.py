@@ -1,10 +1,13 @@
+from datetime import timedelta
+
 from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 
 class CoreSetupTests(TestCase):
-    """Tests for Week 1 StudioFlow initialization and configuration."""
+    """Tests for Week 1 StudioFlow initialization, configuration, and user panel."""
 
     def test_required_apps_registered(self):
         required_apps = [
@@ -32,6 +35,50 @@ class CoreSetupTests(TestCase):
         self.assertTemplateUsed(response, 'base.html')
         self.assertContains(response, 'StudioFlow')
         self.assertContains(response, 'name="viewport"')
+
+    def test_user_panel_pages_render_successfully(self):
+        routes = [
+            ('services:list', 'services/service_list.html'),
+            ('staff:list', 'staff/staff_list.html'),
+            ('appointments:index', 'appointments/appointments.html'),
+            ('accounts:user_panel', 'accounts/user_panel.html'),
+        ]
+        for url_name, template in routes:
+            response = self.client.get(reverse(url_name))
+            self.assertEqual(response.status_code, 200)
+            self.assertTemplateUsed(response, template)
+            self.assertTemplateUsed(response, 'base.html')
+
+    def test_appointment_request_valid_submission(self):
+        future_date = (timezone.localdate() + timedelta(days=2)).isoformat()
+        response = self.client.post(
+            reverse('appointments:index'),
+            {
+                'customer_name': 'Riya Patel',
+                'customer_email': 'riya@example.com',
+                'service_name': 'Portrait Photography Session',
+                'preferred_date': future_date,
+                'notes': 'Natural light setup',
+            },
+            follow=True,
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Appointment request received for Riya Patel')
+
+    def test_appointment_request_invalid_past_date_and_email(self):
+        past_date = (timezone.localdate() - timedelta(days=1)).isoformat()
+        response = self.client.post(
+            reverse('appointments:index'),
+            {
+                'customer_name': '',
+                'customer_email': 'not-an-email',
+                'service_name': 'Portrait Photography Session',
+                'preferred_date': past_date,
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Preferred date cannot be in the past.')
+        self.assertContains(response, 'Enter a valid email address.')
 
     def test_unknown_route_returns_404(self):
         response = self.client.get('/invalid-route-check/')

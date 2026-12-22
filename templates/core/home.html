@@ -1,10 +1,78 @@
 {% extends 'base.html' %}
 
-{% block title %}StudioFlow | Home{% endblock %}
+{% block title %}StudioFlow | Studio Management & User Panel{% endblock %}
 
 {% block content %}
-<section class="hero-card">
-    <h1>Welcome to StudioFlow</h1>
-    <p>StudioFlow Django project is initialized and ready.</p>
+<section class="hero-banner">
+    <div>
+        <span class="hero-eyebrow">StudioFlow User Workspace</span>
+        <h1>Manage studio sessions, services, and bookings in one flow.</h1>
+        <p>
+            Explore studio services, meet specialists, request appointments, and manage your
+            personal schedule from the StudioFlow User Panel.
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'appointments:index' %}" class="btn btn-primary">Book Appointment</a>
+            <a href="{% url 'accounts:user_panel' %}" class="btn btn-secondary">Open User Panel</a>
+        </div>
+    </div>
+
+    <div class="hero-metrics">
+        <div class="metric-box">
+            <span class="metric-value">4+</span>
+            <span class="metric-label">Core Studio Services</span>
+        </div>
+        <div class="metric-box">
+            <span class="metric-value">3</span>
+            <span class="metric-label">Dedicated Specialists</span>
+        </div>
+        <div class="metric-box">
+            <span class="metric-value">Fast</span>
+            <span class="metric-label">Session Scheduling</span>
+        </div>
+        <div class="metric-box">
+            <span class="metric-value">24/7</span>
+            <span class="metric-label">User Panel Access</span>
+        </div>
+    </div>
+</section>
+
+<section class="page-header">
+    <div>
+        <h2>Explore StudioFlow</h2>
+        <p>Quick access to every user-facing section.</p>
+    </div>
+</section>
+
+<section class="card-grid">
+    <article class="card">
+        <span class="badge">Services</span>
+        <h3>Studio Services</h3>
+        <p>Browse available creative, photography, and consultation packages with transparent durations.</p>
+        <div class="card-meta">
+            <span>Catalog</span>
+            <a href="{% url 'services:list' %}" class="btn btn-outline">View Services</a>
+        </div>
+    </article>
+
+    <article class="card">
+        <span class="badge badge-blue">Team</span>
+        <h3>Meet the Staff</h3>
+        <p>Check specialist profiles, focus areas, and studio availability before booking.</p>
+        <div class="card-meta">
+            <span>Specialists</span>
+            <a href="{% url 'staff:list' %}" class="btn btn-outline">View Staff</a>
+        </div>
+    </article>
+
+    <article class="card">
+        <span class="badge badge-green">Booking</span>
+        <h3>Appointments &amp; Panel</h3>
+        <p>Submit a session request or review your upcoming bookings in the User Panel.</p>
+        <div class="card-meta">
+            <span>Schedule</span>
+            <a href="{% url 'accounts:user_panel' %}" class="btn btn-outline">User Panel</a>
+        </div>
+    </article>
 </section>
 {% endblock %}

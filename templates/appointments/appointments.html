@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointments | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>Book an Appointment</h1>
+        <p>Submit a studio booking request using the form below.</p>
+    </div>
+    <a href="{% url 'accounts:user_panel' %}" class="btn btn-outline">Back to User Panel</a>
+</section>
+
+<section class="two-col-grid">
+    <article class="card">
+        <h2>Appointment Request</h2>
+        <form method="post" class="studio-form" novalidate>
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="form-errors">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+        </form>
+    </article>
+
+    <article class="card">
+        <span class="badge badge-blue">Studio Guidelines</span>
+        <h3>Before Your Session</h3>
+        <ul class="panel-list">
+            <li>
+                <span>Arrival Time</span>
+                <strong>10 mins early</strong>
+            </li>
+            <li>
+                <span>Studio Hours</span>
+                <strong>9:00 AM &ndash; 7:00 PM</strong>
+            </li>
+            <li>
+                <span>Rescheduling</span>
+                <strong>24 hrs notice</strong>
+            </li>
+        </ul>
+    </article>
+</section>
+{% endblock %}

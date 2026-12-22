@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>Studio Specialists</h1>
+        <p>Meet the team supporting your creative sessions at StudioFlow.</p>
+    </div>
+    <a href="{% url 'appointments:index' %}" class="btn btn-primary">Book with Team</a>
+</section>
+
+<section class="card-grid">
+    {% for member in team %}
+        <article class="card">
+            <div class="staff-header">
+                <div class="avatar-circle" aria-hidden="true">{{ member.initials }}</div>
+                <div>
+                    <h3>{{ member.name }}</h3>
+                    <span class="badge badge-blue">{{ member.role }}</span>
+                </div>
+            </div>
+            <p><strong>Specialty:</strong> {{ member.specialty }}</p>
+            <div class="card-meta">
+                <span class="badge badge-green">{{ member.status }}</span>
+                <a href="{% url 'appointments:index' %}" class="btn btn-outline">Schedule</a>
+            </div>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

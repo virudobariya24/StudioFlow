@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Services | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>Studio Services</h1>
+        <p>Select a service package and book your preferred studio slot.</p>
+    </div>
+    <a href="{% url 'appointments:index' %}" class="btn btn-primary">Request Booking</a>
+</section>
+
+<section class="card-grid">
+    {% for service in services %}
+        <article class="card">
+            <span class="badge">{{ service.category }}</span>
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.description }}</p>
+            <div class="card-meta">
+                <span>{{ service.duration }} &middot; {{ service.price }}</span>
+                <a href="{% url 'appointments:index' %}" class="btn btn-outline">Book</a>
+            </div>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}
