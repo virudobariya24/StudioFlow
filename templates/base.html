@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body data-theme="{{ request.session.panel_theme|default:'warm' }}"
+      data-accent="{{ request.session.panel_accent|default:'amber' }}"
+      data-density="{{ request.session.panel_density|default:'comfortable' }}">
     <header class="site-header">
         <div class="container header-inner">
             <a href="{% url 'core:home' %}" class="brand">

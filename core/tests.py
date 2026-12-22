@@ -80,6 +80,33 @@ class CoreSetupTests(TestCase):
         self.assertContains(response, 'Preferred date cannot be in the past.')
         self.assertContains(response, 'Enter a valid email address.')
 
+    def test_user_panel_customization_save_and_reset(self):
+        panel_url = reverse('accounts:user_panel')
+        response = self.client.post(
+            panel_url,
+            {
+                'theme': 'midnight',
+                'accent': 'indigo',
+                'density': 'compact',
+                'show_tips': '',
+            },
+            follow=True,
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'User Panel preferences saved.')
+        self.assertContains(response, 'data-theme="midnight"')
+        self.assertContains(response, 'data-accent="indigo"')
+        self.assertContains(response, 'data-density="compact"')
+
+        reset_response = self.client.post(
+            panel_url,
+            {'reset_prefs': '1'},
+            follow=True,
+        )
+        self.assertEqual(reset_response.status_code, 200)
+        self.assertContains(reset_response, 'Panel customization reset to defaults.')
+        self.assertContains(reset_response, 'data-theme="warm"')
+
     def test_unknown_route_returns_404(self):
         response = self.client.get('/invalid-route-check/')
         self.assertEqual(response.status_code, 404)

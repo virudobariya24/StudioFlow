@@ -5,13 +5,13 @@
 {% block content %}
 <section class="panel-banner">
     <div>
-        <span class="badge badge-blue">User Panel</span>
+        <span class="badge badge-blue"><span class="swatch-dot" aria-hidden="true"></span>Customizable User Panel</span>
         <h1>Welcome to your StudioFlow Panel</h1>
         <p>
             {% if user.is_authenticated %}
-                Signed in as <strong>{{ user.username }}</strong>. Manage your studio bookings and explore services.
+                Signed in as <strong>{{ user.username }}</strong>. Personalize your workspace theme, accent, and density below.
             {% else %}
-                Viewing guest workspace. Browse services, check specialists, or submit an appointment request.
+                Personalize your workspace theme, accent color, and layout density—changes apply across StudioFlow.
             {% endif %}
         </p>
     </div>
@@ -19,6 +19,43 @@
         <a href="{% url 'appointments:index' %}" class="btn btn-primary">New Appointment</a>
         <a href="{% url 'services:list' %}" class="btn btn-outline">Browse Services</a>
     </div>
+</section>
+
+<section class="card" style="margin-bottom: 1.5rem;">
+    <div class="page-header" style="margin-bottom: 1rem;">
+        <div>
+            <h2>Customize Your Panel</h2>
+            <p>Preview changes live, then click Save Preferences to persist them.</p>
+        </div>
+    </div>
+
+    <form method="post" class="studio-form" id="customize-panel-form">
+        {% csrf_token %}
+        <div class="customize-grid">
+            <div class="form-group">
+                <label for="{{ customize_form.theme.id_for_label }}">{{ customize_form.theme.label }}</label>
+                {{ customize_form.theme }}
+            </div>
+            <div class="form-group">
+                <label for="{{ customize_form.accent.id_for_label }}">{{ customize_form.accent.label }}</label>
+                {{ customize_form.accent }}
+            </div>
+            <div class="form-group">
+                <label for="{{ customize_form.density.id_for_label }}">{{ customize_form.density.label }}</label>
+                {{ customize_form.density }}
+            </div>
+        </div>
+
+        <label style="display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer;">
+            {{ customize_form.show_tips }}
+            <span>{{ customize_form.show_tips.label }}</span>
+        </label>
+
+        <div class="hero-actions">
+            <button type="submit" class="btn btn-primary">Save Preferences</button>
+            <button type="submit" name="reset_prefs" value="1" class="btn btn-outline">Reset Default</button>
+        </div>
+    </form>
 </section>
 
 <section class="two-col-grid">
@@ -55,6 +92,38 @@
                 <a href="{% url 'staff:list' %}" class="btn btn-outline">Staff</a>
             </li>
         </ul>
+        {% if show_tips %}
+            <div class="message" style="margin-top: 1rem; margin-bottom: 0;">
+                <strong>Studio Tip:</strong> Try <em>Midnight Studio</em> + <em>Royal Indigo</em> above for a dark workspace.
+            </div>
+        {% endif %}
     </article>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const body = document.body;
+    const themeEl = document.getElementById('id_panel_theme');
+    const accentEl = document.getElementById('id_panel_accent');
+    const densityEl = document.getElementById('id_panel_density');
+
+    if (themeEl) {
+        themeEl.addEventListener('change', function () {
+            body.setAttribute('data-theme', themeEl.value);
+        });
+    }
+    if (accentEl) {
+        accentEl.addEventListener('change', function () {
+            body.setAttribute('data-accent', accentEl.value);
+        });
+    }
+    if (densityEl) {
+        densityEl.addEventListener('change', function () {
+            body.setAttribute('data-density', densityEl.value);
+        });
+    }
+})();
+</script>
 {% endblock %}
