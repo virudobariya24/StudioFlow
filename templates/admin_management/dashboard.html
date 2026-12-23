@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'admin_management/base_admin.html' %}
 
 {% block title %}Admin Panel | StudioFlow{% endblock %}
 
@@ -12,7 +12,6 @@
         </p>
     </div>
     <div class="hero-actions">
-        <a href="{% url 'accounts:user_panel' %}" class="btn btn-outline">User Panel</a>
         <a href="{% url 'admin_management:logout' %}" class="btn btn-primary">Sign Out</a>
     </div>
 </section>

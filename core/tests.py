@@ -126,10 +126,14 @@ class CoreSetupTests(TestCase):
         dashboard_url = reverse('admin_management:dashboard')
         login_url = reverse('admin_management:login')
 
-        # Anonymous user is redirected to custom admin login
+        # Anonymous user is redirected to custom admin login without user navbar
         anon_res = self.client.get(dashboard_url)
         self.assertEqual(anon_res.status_code, 302)
         self.assertIn(login_url, anon_res.url)
+
+        login_page = self.client.get(login_url)
+        self.assertEqual(login_page.status_code, 200)
+        self.assertNotContains(login_page, 'User Panel')
 
         # Invalid credentials show error on custom admin login
         bad_login = self.client.post(

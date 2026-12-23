@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StudioFlow Admin{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    keyframes: {
+                        fadeSlideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        floatSoft: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-4px)' },
+                        },
+                    },
+                    animation: {
+                        'fade-slide-up': 'fadeSlideUp 0.5s ease-out both',
+                        'float-soft': 'floatSoft 5s ease-in-out infinite',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body data-theme="{{ request.session.panel_theme|default:'warm' }}"
+      data-accent="{{ request.session.panel_accent|default:'amber' }}"
+      data-density="{{ request.session.panel_density|default:'comfortable' }}"
+      data-animations="{{ request.session.panel_animations|default:'on' }}">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{% url 'admin_management:dashboard' %}" class="brand">
+                <span class="brand-mark" aria-hidden="true">SF</span>
+                <span class="flex flex-col leading-tight">
+                    <span class="brand-text">StudioFlow</span>
+                    <span class="text-[11px] font-medium text-[var(--muted-color)] tracking-wide">Admin Console</span>
+                </span>
+            </a>
+
+            {% block admin_nav %}
+                {% if request.user.is_authenticated and request.user.is_staff %}
+                    <nav class="main-nav" aria-label="Admin Navigation">
+                        <a href="{% url 'admin_management:dashboard' %}" class="nav-link active">Dashboard</a>
+                        <a href="{% url 'admin_management:logout' %}" class="nav-link nav-cta">Sign Out</a>
+                    </nav>
+                {% endif %}
+            {% endblock %}
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            {% if messages %}
+                <ul class="messages" aria-live="polite">
+                    {% for message in messages %}
+                        <li class="message {{ message.tags }} animate-fade-slide-up">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[var(--muted-color)]">
+            <p class="m-0">&copy; {% now "Y" %} StudioFlow Admin Console.</p>
+            <p class="m-0">Staff Access Only</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
