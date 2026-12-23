@@ -54,8 +54,7 @@
                 <a href="{% url 'services:list' %}" class="nav-link {% if request.resolver_match.app_name == 'services' %}active{% endif %}">Services</a>
                 <a href="{% url 'staff:list' %}" class="nav-link {% if request.resolver_match.app_name == 'staff' %}active{% endif %}">Staff</a>
                 <a href="{% url 'appointments:index' %}" class="nav-link {% if request.resolver_match.app_name == 'appointments' %}active{% endif %}">Appointments</a>
-                <a href="{% url 'accounts:user_panel' %}" class="nav-link {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}">User Panel</a>
-                <a href="{% url 'admin_management:dashboard' %}" class="nav-link nav-cta {% if request.resolver_match.app_name == 'admin_management' %}active{% endif %}">Admin Panel</a>
+                <a href="{% url 'accounts:user_panel' %}" class="nav-link nav-cta {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}">User Panel</a>
             </nav>
         </div>
     </header>
@@ -86,8 +85,6 @@
                 <a href="{% url 'staff:list' %}">Staff</a>
                 <a href="{% url 'appointments:index' %}">Appointments</a>
                 <a href="{% url 'accounts:user_panel' %}">User Panel</a>
-                <a href="{% url 'admin_management:dashboard' %}">Admin Panel</a>
-                <a href="/admin/">Django Admin</a>
             </div>
             <p class="footer-copy">&copy; {% now "Y" %} StudioFlow. All rights reserved.</p>
         </div>

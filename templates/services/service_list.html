@@ -3,23 +3,29 @@
 {% block title %}Services | StudioFlow{% endblock %}
 
 {% block content %}
-<section class="page-header">
+<section class="page-header animate-fade-slide-up">
     <div>
+        <span class="badge">Studio Packages</span>
         <h1>Studio Services</h1>
         <p>Select a service package and book your preferred studio slot.</p>
     </div>
-    <a href="{% url 'appointments:index' %}" class="btn btn-primary">Request Booking</a>
+    <a href="{% url 'appointments:index' %}" class="btn btn-primary w-full sm:w-auto">Request Booking</a>
 </section>
 
-<section class="card-grid">
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
     {% for service in services %}
-        <article class="card">
-            <span class="badge">{{ service.category }}</span>
-            <h3>{{ service.name }}</h3>
-            <p>{{ service.description }}</p>
-            <div class="card-meta">
-                <span>{{ service.duration }} &middot; {{ service.price }}</span>
-                <a href="{% url 'appointments:index' %}" class="btn btn-outline">Book</a>
+        <article class="card flex flex-col justify-between border-t-4 border-t-[var(--accent-color)] transition-all duration-300 hover:-translate-y-1">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="badge mb-0">{{ service.category }}</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">{{ service.duration }}</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">{{ service.name }}</h3>
+                <p class="text-sm leading-relaxed mb-0">{{ service.description }}</p>
+            </div>
+            <div class="card-meta mt-5">
+                <span class="text-xl font-extrabold text-[var(--primary-color)]">{{ service.price }}</span>
+                <a href="{% url 'appointments:index' %}" class="btn btn-outline">Book Now</a>
             </div>
         </article>
     {% endfor %}

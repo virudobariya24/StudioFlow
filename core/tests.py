@@ -49,6 +49,11 @@ class CoreSetupTests(TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertTemplateUsed(response, template)
             self.assertTemplateUsed(response, 'base.html')
+            self.assertNotContains(response, 'Admin Panel')
+
+        services_res = self.client.get(reverse('services:list'))
+        self.assertContains(services_res, '₹2,499')
+        self.assertNotContains(services_res, '$120')
 
     def test_appointment_request_valid_submission(self):
         future_date = (timezone.localdate() + timedelta(days=2)).isoformat()
