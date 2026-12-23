@@ -868,9 +868,12 @@ body.admin-body {
     flex-direction: column;
     justify-content: space-between;
     padding: 1.15rem 0.9rem;
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    bottom: 0;
     height: 100vh;
+    overflow-y: auto;
     z-index: 60;
     box-shadow: var(--shadow-sm);
     transition: width 0.25s ease, transform 0.25s ease;
@@ -878,6 +881,10 @@ body.admin-body {
 
 .admin-sidebar.is-collapsed {
     width: 78px;
+}
+
+.admin-sidebar.is-collapsed + .admin-workspace {
+    margin-left: 78px;
 }
 
 .admin-sidebar.is-collapsed .sidebar-brand-text,
@@ -979,8 +986,10 @@ body.admin-body {
 .admin-workspace {
     flex: 1;
     min-width: 0;
+    margin-left: 260px;
     display: flex;
     flex-direction: column;
+    transition: margin-left 0.25s ease;
 }
 
 .admin-mobile-bar {
@@ -1029,6 +1038,11 @@ body.admin-body {
 
     .admin-sidebar.is-collapsed {
         width: 260px;
+    }
+
+    .admin-workspace,
+    .admin-sidebar.is-collapsed + .admin-workspace {
+        margin-left: 0;
     }
 
     .admin-sidebar.is-collapsed .sidebar-brand-text,
