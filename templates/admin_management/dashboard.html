@@ -12,8 +12,8 @@
         </p>
     </div>
     <div class="hero-actions">
-        <a href="/admin/" class="btn btn-primary">Open Django Admin</a>
         <a href="{% url 'accounts:user_panel' %}" class="btn btn-outline">User Panel</a>
+        <a href="{% url 'admin_management:logout' %}" class="btn btn-primary">Sign Out</a>
     </div>
 </section>
 
@@ -71,6 +71,23 @@
                 </div>
             {% endfor %}
         </div>
+
+        <h3 class="text-lg font-bold mt-6 mb-2">Recent Users</h3>
+        <ul class="panel-list">
+            {% for u in recent_users %}
+                <li>
+                    <div>
+                        <strong>{{ u.username }}</strong>
+                        <small class="block text-[var(--muted-color)]">{{ u.email|default:"No email" }}</small>
+                    </div>
+                    <span class="badge {% if u.is_staff %}badge-green{% endif %}">
+                        {% if u.is_staff %}Staff{% else %}User{% endif %}
+                    </span>
+                </li>
+            {% empty %}
+                <li><span>No registered users yet.</span></li>
+            {% endfor %}
+        </ul>
     </article>
 </section>
 {% endblock %}

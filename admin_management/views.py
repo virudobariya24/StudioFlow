@@ -1,9 +1,9 @@
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
-from django.contrib.auth import get_user_model
+from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.shortcuts import redirect, render
 
-from .forms import AdminPanelCustomizeForm
+from .forms import AdminLoginForm, AdminPanelCustomizeForm
 
 DEFAULT_ADMIN_PREFS = {
     'theme': 'warm',
@@ -13,7 +13,41 @@ DEFAULT_ADMIN_PREFS = {
 }
 
 
-@staff_member_required(login_url='/admin/login/')
+def admin_login(request):
+    """Render and process the custom StudioFlow Admin login page."""
+    if request.user.is_authenticated and request.user.is_staff:
+        return redirect('admin_management:dashboard')
+
+    if request.method == 'POST':
+        form = AdminLoginForm(request.POST)
+        if form.is_valid():
+            user = authenticate(
+                request,
+                username=form.cleaned_data['username'],
+                password=form.cleaned_data['password'],
+            )
+            if user is None:
+                form.add_error(None, 'Invalid username or password.')
+            elif not user.is_staff:
+                form.add_error(None, 'You do not have staff permissions for the Admin Panel.')
+            else:
+                login(request, user)
+                messages.success(request, f'Welcome back, {user.username}.')
+                return redirect('admin_management:dashboard')
+    else:
+        form = AdminLoginForm()
+
+    return render(request, 'admin_management/login.html', {'form': form})
+
+
+def admin_logout(request):
+    """Log out of the custom StudioFlow Admin Panel."""
+    logout(request)
+    messages.success(request, 'Signed out of StudioFlow Admin Panel.')
+    return redirect('admin_management:login')
+
+
+@staff_member_required(login_url='/admin-panel/login/')
 def admin_dashboard(request):
     """Display and customize the StudioFlow Admin Management Panel."""
     if request.method == 'POST':
@@ -37,6 +71,7 @@ def admin_dashboard(request):
         form = AdminPanelCustomizeForm(initial=initial)
 
     User = get_user_model()
+    recent_users = User.objects.order_by('-date_joined')[:5]
     metrics = [
         {'label': 'Registered Users', 'value': User.objects.count(), 'tag': 'Accounts'},
         {'label': 'Studio Services', 'value': 4, 'tag': 'Catalog'},
@@ -44,10 +79,10 @@ def admin_dashboard(request):
         {'label': 'System Status', 'value': 'Online', 'tag': 'SQLite'},
     ]
     modules = [
-        {'name': 'Services Management', 'desc': 'Manage studio packages, pricing, and durations.', 'url': '/services/'},
-        {'name': 'Staff Directory', 'desc': 'Review studio specialists and availability.', 'url': '/staff/'},
+        {'name': 'Services Catalog', 'desc': 'Review studio packages, INR pricing, and durations.', 'url': '/services/'},
+        {'name': 'Staff Directory', 'desc': 'Manage studio specialists and availability.', 'url': '/staff/'},
         {'name': 'Appointment Requests', 'desc': 'Inspect booking flow and validation rules.', 'url': '/appointments/'},
-        {'name': 'Django Admin Portal', 'desc': 'Full database ORM management for staff and superusers.', 'url': '/admin/'},
+        {'name': 'User Workspace', 'desc': 'Preview the customer-facing User Panel experience.', 'url': '/accounts/panel/'},
     ]
     return render(
         request,
@@ -56,5 +91,6 @@ def admin_dashboard(request):
             'customize_form': form,
             'metrics': metrics,
             'modules': modules,
+            'recent_users': recent_users,
         },
     )

@@ -8,6 +8,18 @@ ANIMATION_CHOICES = [
 ]
 
 
+class AdminLoginForm(forms.Form):
+    """Custom login form for the StudioFlow Admin Panel."""
+
+    username = forms.CharField(
+        max_length=150,
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Admin username'}),
+    )
+    password = forms.CharField(
+        widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Password'}),
+    )
+
+
 class AdminPanelCustomizeForm(forms.Form):
     """Form for customizing the StudioFlow Admin Panel and workspace UI."""
 

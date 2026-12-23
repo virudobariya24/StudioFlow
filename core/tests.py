@@ -124,29 +124,49 @@ class CoreSetupTests(TestCase):
 
     def test_custom_admin_panel_permissions_and_customization(self):
         dashboard_url = reverse('admin_management:dashboard')
+        login_url = reverse('admin_management:login')
 
-        # Anonymous user is redirected to login
+        # Anonymous user is redirected to custom admin login
         anon_res = self.client.get(dashboard_url)
         self.assertEqual(anon_res.status_code, 302)
-        self.assertIn('/admin/login/', anon_res.url)
+        self.assertIn(login_url, anon_res.url)
+
+        # Invalid credentials show error on custom admin login
+        bad_login = self.client.post(
+            login_url,
+            {'username': 'nobody', 'password': 'wrong'},
+        )
+        self.assertEqual(bad_login.status_code, 200)
+        self.assertContains(bad_login, 'Invalid username or password.')
 
         # Non-staff user is denied access
         User = get_user_model()
         regular_user = User.objects.create_user(username='client1', password='Password123!')
+        non_staff_login = self.client.post(
+            login_url,
+            {'username': 'client1', 'password': 'Password123!'},
+        )
+        self.assertEqual(non_staff_login.status_code, 200)
+        self.assertContains(non_staff_login, 'You do not have staff permissions for the Admin Panel.')
+
         self.client.force_login(regular_user)
         non_staff_res = self.client.get(dashboard_url)
         self.assertEqual(non_staff_res.status_code, 302)
 
-        # Staff user can access and customize the admin panel
-        staff_user = User.objects.create_user(
+        # Staff user can sign in via custom login and customize the admin panel
+        self.client.logout()
+        User.objects.create_user(
             username='admin1',
             password='Password123!',
             is_staff=True,
         )
-        self.client.force_login(staff_user)
-        staff_res = self.client.get(dashboard_url)
-        self.assertEqual(staff_res.status_code, 200)
-        self.assertTemplateUsed(staff_res, 'admin_management/dashboard.html')
+        staff_login = self.client.post(
+            login_url,
+            {'username': 'admin1', 'password': 'Password123!'},
+            follow=True,
+        )
+        self.assertEqual(staff_login.status_code, 200)
+        self.assertTemplateUsed(staff_login, 'admin_management/dashboard.html')
 
         save_res = self.client.post(
             dashboard_url,
