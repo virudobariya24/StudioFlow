@@ -171,6 +171,8 @@ class CoreSetupTests(TestCase):
         )
         self.assertEqual(staff_login.status_code, 200)
         self.assertTemplateUsed(staff_login, 'admin_management/dashboard.html')
+        self.assertContains(staff_login, 'weeklyBookingsChart')
+        self.assertContains(staff_login, 'serviceShareChart')
 
         save_res = self.client.post(
             dashboard_url,

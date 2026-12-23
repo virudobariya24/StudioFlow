@@ -84,6 +84,13 @@ def admin_dashboard(request):
         {'name': 'Appointments', 'desc': 'Review studio booking requests and schedules.', 'url': '/admin-panel/appointments/'},
         {'name': 'Registered Users', 'desc': 'View user and staff accounts in StudioFlow.', 'url': '/admin-panel/users/'},
     ]
+    chart_data = {
+        'weekly_labels': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        'weekly_bookings': [6, 9, 8, 12, 15, 18, 11],
+        'weekly_revenue': [14994, 22491, 19992, 29988, 37485, 44982, 27489],
+        'service_labels': ['Photography', 'Production', 'Audio', 'Consulting'],
+        'service_counts': [18, 12, 9, 7],
+    }
     return render(
         request,
         'admin_management/dashboard.html',
@@ -92,6 +99,7 @@ def admin_dashboard(request):
             'metrics': metrics,
             'modules': modules,
             'recent_users': recent_users,
+            'chart_data': chart_data,
         },
     )
 
