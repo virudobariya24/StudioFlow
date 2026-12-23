@@ -5,12 +5,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}StudioFlow{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    keyframes: {
+                        fadeSlideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        floatSoft: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-4px)' },
+                        },
+                    },
+                    animation: {
+                        'fade-slide-up': 'fadeSlideUp 0.5s ease-out both',
+                        'float-soft': 'floatSoft 5s ease-in-out infinite',
+                    },
+                },
+            },
+        };
+    </script>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
 <body data-theme="{{ request.session.panel_theme|default:'warm' }}"
       data-accent="{{ request.session.panel_accent|default:'amber' }}"
-      data-density="{{ request.session.panel_density|default:'comfortable' }}">
+      data-density="{{ request.session.panel_density|default:'comfortable' }}"
+      data-animations="{{ request.session.panel_animations|default:'on' }}">
     <header class="site-header">
         <div class="container header-inner">
             <a href="{% url 'core:home' %}" class="brand">
@@ -30,7 +54,8 @@
                 <a href="{% url 'services:list' %}" class="nav-link {% if request.resolver_match.app_name == 'services' %}active{% endif %}">Services</a>
                 <a href="{% url 'staff:list' %}" class="nav-link {% if request.resolver_match.app_name == 'staff' %}active{% endif %}">Staff</a>
                 <a href="{% url 'appointments:index' %}" class="nav-link {% if request.resolver_match.app_name == 'appointments' %}active{% endif %}">Appointments</a>
-                <a href="{% url 'accounts:user_panel' %}" class="nav-link nav-cta {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}">User Panel</a>
+                <a href="{% url 'accounts:user_panel' %}" class="nav-link {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}">User Panel</a>
+                <a href="{% url 'admin_management:dashboard' %}" class="nav-link nav-cta {% if request.resolver_match.app_name == 'admin_management' %}active{% endif %}">Admin Panel</a>
             </nav>
         </div>
     </header>
@@ -40,7 +65,7 @@
             {% if messages %}
                 <ul class="messages" aria-live="polite">
                     {% for message in messages %}
-                        <li class="message {{ message.tags }}">{{ message }}</li>
+                        <li class="message {{ message.tags }} animate-fade-slide-up">{{ message }}</li>
                     {% endfor %}
                 </ul>
             {% endif %}
@@ -61,7 +86,8 @@
                 <a href="{% url 'staff:list' %}">Staff</a>
                 <a href="{% url 'appointments:index' %}">Appointments</a>
                 <a href="{% url 'accounts:user_panel' %}">User Panel</a>
-                <a href="/admin/">Admin</a>
+                <a href="{% url 'admin_management:dashboard' %}">Admin Panel</a>
+                <a href="/admin/">Django Admin</a>
             </div>
             <p class="footer-copy">&copy; {% now "Y" %} StudioFlow. All rights reserved.</p>
         </div>

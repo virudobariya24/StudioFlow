@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Panel | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="panel-banner animate-fade-slide-up">
+    <div>
+        <span class="badge badge-blue"><span class="swatch-dot" aria-hidden="true"></span>Staff Admin Management</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">StudioFlow Admin Panel</h1>
+        <p class="mt-1">
+            Signed in as <strong>{{ request.user.username }}</strong>. Customize the admin workspace and monitor StudioFlow modules.
+        </p>
+    </div>
+    <div class="hero-actions">
+        <a href="/admin/" class="btn btn-primary">Open Django Admin</a>
+        <a href="{% url 'accounts:user_panel' %}" class="btn btn-outline">User Panel</a>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    {% for item in metrics %}
+        <article class="card transition-all duration-300 hover:-translate-y-1">
+            <span class="badge">{{ item.tag }}</span>
+            <div class="text-2xl font-extrabold mt-1">{{ item.value }}</div>
+            <p class="text-sm mb-0 mt-1">{{ item.label }}</p>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <article class="card lg:col-span-5">
+        <h2 class="text-xl font-bold mb-1">Customize Admin Panel</h2>
+        <p class="text-sm mb-4">Preview theme, accent, density, and animations live on all devices.</p>
+
+        <form method="post" class="studio-form" id="admin-customize-form">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="form-group">
+                    <label for="{{ customize_form.theme.id_for_label }}">{{ customize_form.theme.label }}</label>
+                    {{ customize_form.theme }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ customize_form.accent.id_for_label }}">{{ customize_form.accent.label }}</label>
+                    {{ customize_form.accent }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ customize_form.density.id_for_label }}">{{ customize_form.density.label }}</label>
+                    {{ customize_form.density }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ customize_form.animations.id_for_label }}">{{ customize_form.animations.label }}</label>
+                    {{ customize_form.animations }}
+                </div>
+            </div>
+
+            <div class="hero-actions mt-2">
+                <button type="submit" class="btn btn-primary">Save Admin Theme</button>
+                <button type="submit" name="reset_admin_prefs" value="1" class="btn btn-outline">Reset Default</button>
+            </div>
+        </form>
+    </article>
+
+    <article class="card lg:col-span-7">
+        <h2 class="text-xl font-bold mb-3">Management Modules</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {% for mod in modules %}
+                <div class="p-4 rounded-xl border border-[var(--border-color)] transition-all duration-200 hover:-translate-y-0.5">
+                    <h3 class="text-base font-bold mb-1">{{ mod.name }}</h3>
+                    <p class="text-sm mb-3">{{ mod.desc }}</p>
+                    <a href="{{ mod.url }}" class="btn btn-outline w-full sm:w-auto">Open</a>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const body = document.body;
+    const bindings = [
+        ['id_admin_theme', 'data-theme'],
+        ['id_admin_accent', 'data-accent'],
+        ['id_admin_density', 'data-density'],
+        ['id_admin_animations', 'data-animations']
+    ];
+    bindings.forEach(function ([id, attr]) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('change', function () {
+                body.setAttribute(attr, el.value);
+            });
+        }
+    });
+})();
+</script>
+{% endblock %}

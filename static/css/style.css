@@ -80,6 +80,14 @@ body[data-density="compact"] {
     --section-gap: 1.5rem;
 }
 
+/* Animation Toggle */
+body[data-animations="off"] *,
+body[data-animations="off"] *::before,
+body[data-animations="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
 *,
 *::before,
 *::after {

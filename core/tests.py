@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -115,3 +116,45 @@ class CoreSetupTests(TestCase):
         response = self.client.get('/admin/')
         self.assertEqual(response.status_code, 302)
         self.assertIn('/admin/login/', response.url)
+
+    def test_custom_admin_panel_permissions_and_customization(self):
+        dashboard_url = reverse('admin_management:dashboard')
+
+        # Anonymous user is redirected to login
+        anon_res = self.client.get(dashboard_url)
+        self.assertEqual(anon_res.status_code, 302)
+        self.assertIn('/admin/login/', anon_res.url)
+
+        # Non-staff user is denied access
+        User = get_user_model()
+        regular_user = User.objects.create_user(username='client1', password='Password123!')
+        self.client.force_login(regular_user)
+        non_staff_res = self.client.get(dashboard_url)
+        self.assertEqual(non_staff_res.status_code, 302)
+
+        # Staff user can access and customize the admin panel
+        staff_user = User.objects.create_user(
+            username='admin1',
+            password='Password123!',
+            is_staff=True,
+        )
+        self.client.force_login(staff_user)
+        staff_res = self.client.get(dashboard_url)
+        self.assertEqual(staff_res.status_code, 200)
+        self.assertTemplateUsed(staff_res, 'admin_management/dashboard.html')
+
+        save_res = self.client.post(
+            dashboard_url,
+            {
+                'theme': 'slate',
+                'accent': 'emerald',
+                'density': 'compact',
+                'animations': 'off',
+            },
+            follow=True,
+        )
+        self.assertEqual(save_res.status_code, 200)
+        self.assertContains(save_res, 'Admin Panel customization saved.')
+        self.assertContains(save_res, 'data-theme="slate"')
+        self.assertContains(save_res, 'data-accent="emerald"')
+        self.assertContains(save_res, 'data-animations="off"')

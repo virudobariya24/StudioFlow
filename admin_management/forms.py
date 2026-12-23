@@ -1,0 +1,29 @@
+from django import forms
+
+from accounts.forms import ACCENT_CHOICES, DENSITY_CHOICES, THEME_CHOICES
+
+ANIMATION_CHOICES = [
+    ('on', 'Smooth Animations Enabled'),
+    ('off', 'Reduced / No Animations'),
+]
+
+
+class AdminPanelCustomizeForm(forms.Form):
+    """Form for customizing the StudioFlow Admin Panel and workspace UI."""
+
+    theme = forms.ChoiceField(
+        choices=THEME_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-control', 'id': 'id_admin_theme'}),
+    )
+    accent = forms.ChoiceField(
+        choices=ACCENT_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-control', 'id': 'id_admin_accent'}),
+    )
+    density = forms.ChoiceField(
+        choices=DENSITY_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-control', 'id': 'id_admin_density'}),
+    )
+    animations = forms.ChoiceField(
+        choices=ANIMATION_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-control', 'id': 'id_admin_animations'}),
+    )

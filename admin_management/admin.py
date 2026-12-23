@@ -1,3 +1,5 @@
 from django.contrib import admin
 
-# Register your models here.
+admin.site.site_header = 'StudioFlow Admin'
+admin.site.site_title = 'StudioFlow Admin Portal'
+admin.site.index_title = 'StudioFlow Management'

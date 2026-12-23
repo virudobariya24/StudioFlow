@@ -26,6 +26,7 @@ urlpatterns = [
     path('staff/', include('staff.urls')),
     path('appointments/', include('appointments.urls')),
     path('accounts/', include('accounts.urls')),
+    path('admin-panel/', include('admin_management.urls')),
 ]
 
 if settings.DEBUG:
