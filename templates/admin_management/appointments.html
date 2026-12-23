@@ -1,0 +1,29 @@
+{% extends 'admin_management/base_admin.html' %}
+
+{% block title %}Appointments | StudioFlow Admin{% endblock %}
+
+{% block content %}
+<section class="page-header animate-fade-slide-up">
+    <div>
+        <span class="badge">Schedule</span>
+        <h1>Appointments Overview</h1>
+        <p>Track incoming studio bookings and assigned specialists.</p>
+    </div>
+</section>
+
+<section class="card">
+    <ul class="panel-list">
+        {% for appt in appointments %}
+            <li>
+                <div>
+                    <strong>{{ appt.customer }}</strong> &middot; {{ appt.service }}
+                    <small class="block text-[var(--muted-color)]">{{ appt.date }} &middot; Specialist: {{ appt.staff }}</small>
+                </div>
+                <span class="badge {% if appt.status == 'Confirmed' %}badge-green{% endif %} mb-0">
+                    {{ appt.status }}
+                </span>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'admin_management/base_admin.html' %}
+
+{% block title %}Staff Management | StudioFlow Admin{% endblock %}
+
+{% block content %}
+<section class="page-header animate-fade-slide-up">
+    <div>
+        <span class="badge badge-blue">Team Management</span>
+        <h1>Studio Specialists</h1>
+        <p>Review active studio staff roles, specialties, and availability.</p>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    {% for member in team %}
+        <article class="card">
+            <div class="staff-header">
+                <div class="avatar-circle" aria-hidden="true">{{ member.initials }}</div>
+                <div>
+                    <h2 class="text-lg font-bold mb-0">{{ member.name }}</h2>
+                    <span class="badge badge-blue mb-0">{{ member.role }}</span>
+                </div>
+            </div>
+            <p class="text-sm mb-3"><strong>Specialty:</strong> {{ member.specialty }}</p>
+            <div class="card-meta">
+                <span class="badge badge-green mb-0">{{ member.status }}</span>
+            </div>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

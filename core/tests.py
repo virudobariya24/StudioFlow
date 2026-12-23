@@ -187,3 +187,17 @@ class CoreSetupTests(TestCase):
         self.assertContains(save_res, 'data-theme="slate"')
         self.assertContains(save_res, 'data-accent="emerald"')
         self.assertContains(save_res, 'data-animations="off"')
+
+        admin_subpages = [
+            ('admin_management:services', 'admin_management/services.html'),
+            ('admin_management:staff', 'admin_management/staff.html'),
+            ('admin_management:appointments', 'admin_management/appointments.html'),
+            ('admin_management:users', 'admin_management/users.html'),
+        ]
+        for url_name, template in admin_subpages:
+            sub_res = self.client.get(reverse(url_name))
+            self.assertEqual(sub_res.status_code, 200)
+            self.assertTemplateUsed(sub_res, template)
+            self.assertTemplateUsed(sub_res, 'admin_management/base_admin.html')
+            self.assertContains(sub_res, 'admin-sidebar')
+            self.assertNotContains(sub_res, 'site-header')

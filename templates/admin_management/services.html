@@ -1,0 +1,29 @@
+{% extends 'admin_management/base_admin.html' %}
+
+{% block title %}Services Management | StudioFlow Admin{% endblock %}
+
+{% block content %}
+<section class="page-header animate-fade-slide-up">
+    <div>
+        <span class="badge">Catalog Management</span>
+        <h1>Studio Services</h1>
+        <p>Manage studio service packages, durations, and Indian Rupee pricing.</p>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {% for service in services %}
+        <article class="card border-t-4 border-t-[var(--primary-color)]">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="badge mb-0">{{ service.category }}</span>
+                <span class="badge badge-green mb-0">{{ service.status }}</span>
+            </div>
+            <h2 class="text-xl font-bold mb-1">{{ service.name }}</h2>
+            <div class="card-meta">
+                <span>{{ service.duration }}</span>
+                <span class="text-lg font-extrabold text-[var(--primary-color)]">{{ service.price }}</span>
+            </div>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

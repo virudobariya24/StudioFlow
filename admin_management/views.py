@@ -79,10 +79,10 @@ def admin_dashboard(request):
         {'label': 'System Status', 'value': 'Online', 'tag': 'SQLite'},
     ]
     modules = [
-        {'name': 'Services Catalog', 'desc': 'Review studio packages, INR pricing, and durations.', 'url': '/services/'},
-        {'name': 'Staff Directory', 'desc': 'Manage studio specialists and availability.', 'url': '/staff/'},
-        {'name': 'Appointment Requests', 'desc': 'Inspect booking flow and validation rules.', 'url': '/appointments/'},
-        {'name': 'User Workspace', 'desc': 'Preview the customer-facing User Panel experience.', 'url': '/accounts/panel/'},
+        {'name': 'Services Catalog', 'desc': 'Manage studio packages, INR pricing, and durations.', 'url': '/admin-panel/services/'},
+        {'name': 'Staff Directory', 'desc': 'Manage studio specialists and availability.', 'url': '/admin-panel/staff/'},
+        {'name': 'Appointments', 'desc': 'Review studio booking requests and schedules.', 'url': '/admin-panel/appointments/'},
+        {'name': 'Registered Users', 'desc': 'View user and staff accounts in StudioFlow.', 'url': '/admin-panel/users/'},
     ]
     return render(
         request,
@@ -94,3 +94,45 @@ def admin_dashboard(request):
             'recent_users': recent_users,
         },
     )
+
+
+@staff_member_required(login_url='/admin-panel/login/')
+def admin_services(request):
+    """Display Services Management inside the Admin Sidebar."""
+    services = [
+        {'name': 'Portrait Photography Session', 'category': 'Photography', 'duration': '60 mins', 'price': '₹2,499', 'status': 'Active'},
+        {'name': 'Brand Lookbook Shoot', 'category': 'Production', 'duration': '120 mins', 'price': '₹5,999', 'status': 'Active'},
+        {'name': 'Audio & Podcast Recording', 'category': 'Audio', 'duration': '90 mins', 'price': '₹3,499', 'status': 'Active'},
+        {'name': 'Creative Direction Consult', 'category': 'Consulting', 'duration': '45 mins', 'price': '₹1,499', 'status': 'Active'},
+    ]
+    return render(request, 'admin_management/services.html', {'services': services})
+
+
+@staff_member_required(login_url='/admin-panel/login/')
+def admin_staff(request):
+    """Display Staff Management inside the Admin Sidebar."""
+    team = [
+        {'initials': 'AR', 'name': 'Aarav Mehta', 'role': 'Lead Photographer', 'specialty': 'Portraits & Editorial Lighting', 'status': 'Available Today'},
+        {'initials': 'NS', 'name': 'Neha Sharma', 'role': 'Creative Producer', 'specialty': 'Brand Lookbooks & Set Styling', 'status': 'Available This Week'},
+        {'initials': 'DK', 'name': 'Dev Kapoor', 'role': 'Sound Engineer', 'specialty': 'Podcast & Acoustic Mastering', 'status': 'Available Today'},
+    ]
+    return render(request, 'admin_management/staff.html', {'team': team})
+
+
+@staff_member_required(login_url='/admin-panel/login/')
+def admin_appointments(request):
+    """Display Appointments Management inside the Admin Sidebar."""
+    appointments = [
+        {'customer': 'Riya Patel', 'service': 'Portrait Photography Session', 'date': 'Tomorrow, 10:30 AM', 'staff': 'Aarav Mehta', 'status': 'Confirmed'},
+        {'customer': 'Kabir Shah', 'service': 'Brand Lookbook Shoot', 'date': 'Friday, 02:00 PM', 'staff': 'Neha Sharma', 'status': 'Pending'},
+        {'customer': 'Meera Joshi', 'service': 'Audio & Podcast Recording', 'date': 'Saturday, 11:00 AM', 'staff': 'Dev Kapoor', 'status': 'Confirmed'},
+    ]
+    return render(request, 'admin_management/appointments.html', {'appointments': appointments})
+
+
+@staff_member_required(login_url='/admin-panel/login/')
+def admin_users(request):
+    """Display Registered Users inside the Admin Sidebar."""
+    User = get_user_model()
+    users = User.objects.order_by('-date_joined')
+    return render(request, 'admin_management/users.html', {'users': users})

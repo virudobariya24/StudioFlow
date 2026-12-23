@@ -1,0 +1,31 @@
+{% extends 'admin_management/base_admin.html' %}
+
+{% block title %}Users | StudioFlow Admin{% endblock %}
+
+{% block content %}
+<section class="page-header animate-fade-slide-up">
+    <div>
+        <span class="badge badge-blue">Accounts</span>
+        <h1>Registered Users</h1>
+        <p>All registered user and staff accounts in StudioFlow.</p>
+    </div>
+</section>
+
+<section class="card">
+    <ul class="panel-list">
+        {% for u in users %}
+            <li>
+                <div>
+                    <strong>{{ u.username }}</strong>
+                    <small class="block text-[var(--muted-color)]">{{ u.email|default:"No email provided" }}</small>
+                </div>
+                <span class="badge {% if u.is_staff %}badge-green{% endif %} mb-0">
+                    {% if u.is_staff %}Staff / Admin{% else %}User{% endif %}
+                </span>
+            </li>
+        {% empty %}
+            <li><span>No registered users yet.</span></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
