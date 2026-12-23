@@ -31,52 +31,150 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
-<body data-theme="{{ request.session.panel_theme|default:'warm' }}"
+<body class="admin-body"
+      data-theme="{{ request.session.panel_theme|default:'warm' }}"
       data-accent="{{ request.session.panel_accent|default:'amber' }}"
       data-density="{{ request.session.panel_density|default:'comfortable' }}"
       data-animations="{{ request.session.panel_animations|default:'on' }}">
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="{% url 'admin_management:dashboard' %}" class="brand">
-                <span class="brand-mark" aria-hidden="true">SF</span>
-                <span class="flex flex-col leading-tight">
-                    <span class="brand-text">StudioFlow</span>
-                    <span class="text-[11px] font-medium text-[var(--muted-color)] tracking-wide">Admin Console</span>
-                </span>
-            </a>
 
-            {% block admin_nav %}
-                {% if request.user.is_authenticated and request.user.is_staff %}
-                    <nav class="main-nav" aria-label="Admin Navigation">
-                        <a href="{% url 'admin_management:dashboard' %}" class="nav-link active">Dashboard</a>
-                        <a href="{% url 'admin_management:logout' %}" class="nav-link nav-cta">Sign Out</a>
-                    </nav>
-                {% endif %}
-            {% endblock %}
+    {% block admin_layout %}
+    <div class="admin-shell">
+        <div class="admin-backdrop" id="admin-backdrop"></div>
+
+        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin Sidebar">
+            <div>
+                <div class="admin-sidebar-top">
+                    <a href="{% url 'admin_management:dashboard' %}" class="brand">
+                        <span class="brand-mark" aria-hidden="true">SF</span>
+                        <span class="sidebar-brand-text flex flex-col leading-tight">
+                            <span class="brand-text text-base">StudioFlow</span>
+                            <span class="text-[11px] font-medium text-[var(--muted-color)]">Admin Console</span>
+                        </span>
+                    </a>
+                    <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-desktop" aria-label="Toggle sidebar">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="sidebar-section-title">Management</div>
+                <nav class="admin-sidebar-nav">
+                    <a href="{% url 'admin_management:dashboard' %}" class="admin-nav-link active">
+                        <svg class="admin-nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4"/>
+                        </svg>
+                        <span class="sidebar-label">Dashboard</span>
+                    </a>
+
+                    <a href="#customize-section" class="admin-nav-link">
+                        <svg class="admin-nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                        <span class="sidebar-label">Customize Panel</span>
+                    </a>
+
+                    <a href="{% url 'services:list' %}" class="admin-nav-link">
+                        <svg class="admin-nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/>
+                        </svg>
+                        <span class="sidebar-label">Services</span>
+                    </a>
+
+                    <a href="{% url 'staff:list' %}" class="admin-nav-link">
+                        <svg class="admin-nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="sidebar-label">Staff</span>
+                    </a>
+
+                    <a href="{% url 'appointments:index' %}" class="admin-nav-link">
+                        <svg class="admin-nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="sidebar-label">Appointments</span>
+                    </a>
+
+                    <a href="#recent-users-section" class="admin-nav-link">
+                        <svg class="admin-nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 17.8M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="sidebar-label">Users</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="pt-4 border-t border-[var(--border-color)]">
+                <a href="{% url 'admin_management:logout' %}" class="admin-nav-link">
+                    <svg class="admin-nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/>
+                    </svg>
+                    <span class="sidebar-label">Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="admin-workspace">
+            <div class="admin-mobile-bar">
+                <a href="{% url 'admin_management:dashboard' %}" class="brand">
+                    <span class="brand-mark" aria-hidden="true">SF</span>
+                    <span class="brand-text text-base">StudioFlow Admin</span>
+                </a>
+                <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-mobile" aria-label="Open sidebar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <main class="admin-main">
+                <div class="max-w-6xl mx-auto">
+                    {% if messages %}
+                        <ul class="messages" aria-live="polite">
+                            {% for message in messages %}
+                                <li class="message {{ message.tags }} animate-fade-slide-up">{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    {% block content %}{% endblock %}
+                </div>
+            </main>
         </div>
-    </header>
+    </div>
+    {% endblock %}
 
-    <main class="site-main">
-        <div class="container">
-            {% if messages %}
-                <ul class="messages" aria-live="polite">
-                    {% for message in messages %}
-                        <li class="message {{ message.tags }} animate-fade-slide-up">{{ message }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
+    <script>
+    (function () {
+        const sidebar = document.getElementById('admin-sidebar');
+        const backdrop = document.getElementById('admin-backdrop');
+        const desktopBtn = document.getElementById('sidebar-toggle-desktop');
+        const mobileBtn = document.getElementById('sidebar-toggle-mobile');
 
-            {% block content %}{% endblock %}
-        </div>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[var(--muted-color)]">
-            <p class="m-0">&copy; {% now "Y" %} StudioFlow Admin Console.</p>
-            <p class="m-0">Staff Access Only</p>
-        </div>
-    </footer>
-
+        if (desktopBtn && sidebar) {
+            desktopBtn.addEventListener('click', function () {
+                if (window.innerWidth <= 900) {
+                    sidebar.classList.remove('is-open');
+                    if (backdrop) backdrop.classList.remove('is-open');
+                } else {
+                    sidebar.classList.toggle('is-collapsed');
+                }
+            });
+        }
+        if (mobileBtn && sidebar) {
+            mobileBtn.addEventListener('click', function () {
+                sidebar.classList.add('is-open');
+                if (backdrop) backdrop.classList.add('is-open');
+            });
+        }
+        if (backdrop && sidebar) {
+            backdrop.addEventListener('click', function () {
+                sidebar.classList.remove('is-open');
+                backdrop.classList.remove('is-open');
+            });
+        }
+    })();
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

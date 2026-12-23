@@ -27,7 +27,7 @@
 </section>
 
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <article class="card lg:col-span-5">
+    <article class="card lg:col-span-5" id="customize-section">
         <h2 class="text-xl font-bold mb-1">Customize Admin Panel</h2>
         <p class="text-sm mb-4">Preview theme, accent, density, and animations live on all devices.</p>
 
@@ -71,7 +71,7 @@
             {% endfor %}
         </div>
 
-        <h3 class="text-lg font-bold mt-6 mb-2">Recent Users</h3>
+        <h3 class="text-lg font-bold mt-6 mb-2" id="recent-users-section">Recent Users</h3>
         <ul class="panel-list">
             {% for u in recent_users %}
                 <li>
