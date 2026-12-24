@@ -57,6 +57,8 @@
                 <a href="{% url 'services:list' %}" class="nav-link {% if request.resolver_match.app_name == 'services' %}active{% endif %}">Services</a>
                 <a href="{% url 'staff:list' %}" class="nav-link {% if request.resolver_match.app_name == 'staff' %}active{% endif %}">Staff</a>
                 <a href="{% url 'appointments:index' %}" class="nav-link {% if request.resolver_match.app_name == 'appointments' %}active{% endif %}">Appointments</a>
+                <a href="{% url 'core:about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a>
+                <a href="{% url 'core:contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact Us</a>
                 <a href="{% url 'accounts:user_panel' %}" class="nav-link nav-cta {% if request.resolver_match.app_name == 'accounts' %}active{% endif %}">User Panel</a>
             </nav>
         </div>
@@ -96,6 +98,8 @@
                         <a href="{% url 'services:list' %}">Services</a>
                         <a href="{% url 'staff:list' %}">Staff</a>
                         <a href="{% url 'appointments:index' %}">Appointments</a>
+                        <a href="{% url 'core:about' %}">About Us</a>
+                        <a href="{% url 'core:contact' %}">Contact Us</a>
                         <a href="{% url 'accounts:user_panel' %}">User Panel</a>
                     </div>
                 </div>

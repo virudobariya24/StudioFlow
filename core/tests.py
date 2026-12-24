@@ -43,17 +43,43 @@ class CoreSetupTests(TestCase):
             ('staff:list', 'staff/staff_list.html'),
             ('appointments:index', 'appointments/appointments.html'),
             ('accounts:user_panel', 'accounts/user_panel.html'),
+            ('core:about', 'core/about.html'),
+            ('core:contact', 'core/contact.html'),
         ]
         for url_name, template in routes:
             response = self.client.get(reverse(url_name))
             self.assertEqual(response.status_code, 200)
             self.assertTemplateUsed(response, template)
             self.assertTemplateUsed(response, 'base.html')
+            self.assertContains(response, 'About Us')
+            self.assertContains(response, 'Contact Us')
             self.assertNotContains(response, 'Admin Panel')
 
         services_res = self.client.get(reverse('services:list'))
         self.assertContains(services_res, '₹2,499')
         self.assertNotContains(services_res, '$120')
+
+    def test_contact_form_valid_and_invalid_submission(self):
+        contact_url = reverse('core:contact')
+        bad_res = self.client.post(
+            contact_url,
+            {'name': '', 'email': 'invalid', 'subject': '', 'message': ''},
+        )
+        self.assertEqual(bad_res.status_code, 200)
+        self.assertContains(bad_res, 'Enter a valid email address.')
+
+        good_res = self.client.post(
+            contact_url,
+            {
+                'name': 'Viraj Dobariya',
+                'email': 'viraj@example.com',
+                'subject': 'Studio Booking Inquiry',
+                'message': 'Looking to book a portrait session.',
+            },
+            follow=True,
+        )
+        self.assertEqual(good_res.status_code, 200)
+        self.assertContains(good_res, 'Thank you, Viraj Dobariya!')
 
     def test_appointment_request_valid_submission(self):
         future_date = (timezone.localdate() + timedelta(days=2)).isoformat()

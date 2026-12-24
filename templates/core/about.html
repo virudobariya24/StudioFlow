@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="hero-banner mb-8">
+    <div>
+        <span class="hero-eyebrow">About StudioFlow</span>
+        <h1>Built for modern creative studios and effortless bookings.</h1>
+        <p>
+            StudioFlow brings together photography, production, audio recording, and creative direction
+            under one streamlined platform so clients and studio teams stay in sync.
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'services:list' %}" class="btn btn-primary">Explore Services</a>
+            <a href="{% url 'core:contact' %}" class="btn btn-secondary">Contact Us</a>
+        </div>
+    </div>
+
+    <div class="hero-metrics">
+        <div class="metric-box">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Transparent INR Pricing</span>
+        </div>
+        <div class="metric-box">
+            <span class="metric-value">3+</span>
+            <span class="metric-label">Studio Disciplines</span>
+        </div>
+        <div class="metric-box">
+            <span class="metric-value">10 min</span>
+            <span class="metric-label">Early Check-In</span>
+        </div>
+        <div class="metric-box">
+            <span class="metric-value">6 Days</span>
+            <span class="metric-label">Weekly Operations</span>
+        </div>
+    </div>
+</section>
+
+<section class="page-header">
+    <div>
+        <h2>Why Creators Choose StudioFlow</h2>
+        <p>Designed to make every studio session smooth from booking to delivery.</p>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {% for item in highlights %}
+        <article class="card">
+            <span class="badge badge-blue">StudioFlow</span>
+            <h3 class="text-lg font-bold mb-2">{{ item.title }}</h3>
+            <p class="text-sm mb-0">{{ item.desc }}</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}
