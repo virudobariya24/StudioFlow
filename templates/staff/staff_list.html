@@ -1,29 +1,34 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Staff | StudioFlow{% endblock %}
 
 {% block content %}
-<section class="page-header">
+<section class="page-header animate-fade-slide-up">
     <div>
+        <span class="badge badge-blue">Our Team</span>
         <h1>Studio Specialists</h1>
         <p>Meet the team supporting your creative sessions at StudioFlow.</p>
     </div>
-    <a href="{% url 'appointments:index' %}" class="btn btn-primary">Book with Team</a>
+    <a href="{% url 'appointments:index' %}" class="btn btn-primary w-full sm:w-auto">Book with Team</a>
 </section>
 
 <section class="card-grid">
     {% for member in team %}
-        <article class="card">
-            <div class="staff-header">
-                <div class="avatar-circle" aria-hidden="true">{{ member.initials }}</div>
-                <div>
-                    <h3>{{ member.name }}</h3>
-                    <span class="badge badge-blue">{{ member.role }}</span>
+        <article class="card flex flex-col justify-between">
+            <div>
+                <div class="staff-header">
+                    <img src="{% static member.photo %}" alt="{{ member.name }}" class="w-16 h-16 rounded-2xl object-cover shrink-0 shadow-sm" loading="lazy">
+                    <div>
+                        <h3 class="mb-1">{{ member.name }}</h3>
+                        <span class="badge badge-blue mb-0">{{ member.role }}</span>
+                    </div>
                 </div>
+                <p class="text-sm mb-2"><strong>Specialty:</strong> {{ member.specialty }}</p>
+                <p class="text-sm mb-0">{{ member.bio }}</p>
             </div>
-            <p><strong>Specialty:</strong> {{ member.specialty }}</p>
             <div class="card-meta">
-                <span class="badge badge-green">{{ member.status }}</span>
+                <span class="badge badge-green mb-0">{{ member.status }}</span>
                 <a href="{% url 'appointments:index' %}" class="btn btn-outline">Schedule</a>
             </div>
         </article>

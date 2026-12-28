@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
 
-from .forms import AppointmentRequestForm
+from .forms import AppointmentRequestForm, SERVICE_CHOICES
 
 
 def appointments_index(request):
@@ -18,6 +18,9 @@ def appointments_index(request):
             )
             return redirect('appointments:index')
     else:
-        form = AppointmentRequestForm()
+        selected_service = request.GET.get('service', '')
+        valid_services = {choice[0] for choice in SERVICE_CHOICES}
+        initial = {'service_name': selected_service} if selected_service in valid_services else None
+        form = AppointmentRequestForm(initial=initial)
 
     return render(request, 'appointments/appointments.html', {'form': form})

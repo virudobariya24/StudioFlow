@@ -58,6 +58,25 @@ class CoreSetupTests(TestCase):
         services_res = self.client.get(reverse('services:list'))
         self.assertContains(services_res, '₹2,499')
         self.assertNotContains(services_res, '$120')
+        self.assertContains(services_res, reverse('services:detail', args=['portrait-photography-session']))
+
+        staff_res = self.client.get(reverse('staff:list'))
+        self.assertContains(staff_res, 'images/staff/aarav.svg')
+
+    def test_service_detail_and_appointment_prefill(self):
+        detail_url = reverse('services:detail', args=['brand-lookbook-shoot'])
+        detail_res = self.client.get(detail_url)
+        self.assertEqual(detail_res.status_code, 200)
+        self.assertTemplateUsed(detail_res, 'services/service_detail.html')
+        self.assertContains(detail_res, 'Brand Lookbook Shoot')
+        self.assertContains(detail_res, '₹5,999')
+
+        missing_res = self.client.get(reverse('services:detail', args=['does-not-exist']))
+        self.assertEqual(missing_res.status_code, 404)
+
+        prefill_res = self.client.get(reverse('appointments:index') + '?service=Brand+Lookbook+Shoot')
+        self.assertEqual(prefill_res.status_code, 200)
+        self.assertContains(prefill_res, 'value="Brand Lookbook Shoot" selected')
 
     def test_contact_form_valid_and_invalid_submission(self):
         contact_url = reverse('core:contact')

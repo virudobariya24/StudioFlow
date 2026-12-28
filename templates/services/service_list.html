@@ -20,12 +20,19 @@
                     <span class="badge mb-0">{{ service.category }}</span>
                     <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">{{ service.duration }}</span>
                 </div>
-                <h3 class="text-xl font-bold mb-2">{{ service.name }}</h3>
+                <h3 class="text-xl font-bold mb-2">
+                    <a href="{% url 'services:detail' service.slug %}" class="no-underline text-inherit hover:text-[var(--primary-color)]">
+                        {{ service.name }}
+                    </a>
+                </h3>
                 <p class="text-sm leading-relaxed mb-0">{{ service.description }}</p>
             </div>
-            <div class="card-meta mt-5">
+            <div class="card-meta mt-5 flex-wrap gap-3">
                 <span class="text-xl font-extrabold text-[var(--primary-color)]">{{ service.price }}</span>
-                <a href="{% url 'appointments:index' %}" class="btn btn-outline">Book Now</a>
+                <div class="flex items-center gap-2">
+                    <a href="{% url 'services:detail' service.slug %}" class="btn btn-outline">Details</a>
+                    <a href="{% url 'appointments:index' %}?service={{ service.name|urlencode }}" class="btn btn-primary">Book Now</a>
+                </div>
             </div>
         </article>
     {% endfor %}

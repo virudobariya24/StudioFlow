@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ service.name }} | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="page-header animate-fade-slide-up">
+    <div>
+        <span class="badge">{{ service.category }}</span>
+        <h1>{{ service.name }}</h1>
+        <p>{{ service.description }}</p>
+    </div>
+    <div class="hero-actions">
+        <a href="{% url 'services:list' %}" class="btn btn-outline">All Services</a>
+        <a href="{% url 'appointments:index' %}?service={{ service.name|urlencode }}" class="btn btn-primary">Book This Service</a>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <article class="card lg:col-span-7 border-t-4 border-t-[var(--primary-color)]">
+        <h2 class="text-xl font-bold mb-3">What Is Included</h2>
+        <ul class="panel-list">
+            {% for item in service.highlights %}
+                <li>
+                    <span>{{ item }}</span>
+                    <span class="badge badge-green mb-0">Included</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <article class="card lg:col-span-5">
+        <span class="badge badge-blue">Package Summary</span>
+        <h2 class="text-xl font-bold mb-3">Session Details</h2>
+        <ul class="panel-list mb-4">
+            <li>
+                <span>Duration</span>
+                <strong>{{ service.duration }}</strong>
+            </li>
+            <li>
+                <span>Price</span>
+                <strong class="text-lg text-[var(--primary-color)]">{{ service.price }}</strong>
+            </li>
+            <li>
+                <span>Lead Specialist</span>
+                <strong>{{ service.specialist }}</strong>
+            </li>
+        </ul>
+        <a href="{% url 'appointments:index' %}?service={{ service.name|urlencode }}" class="btn btn-primary w-full">Request Appointment</a>
+    </article>
+</section>
+{% endblock %}
