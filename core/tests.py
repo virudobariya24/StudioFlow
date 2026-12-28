@@ -36,6 +36,7 @@ class CoreSetupTests(TestCase):
         self.assertTemplateUsed(response, 'base.html')
         self.assertContains(response, 'StudioFlow')
         self.assertContains(response, 'name="viewport"')
+        self.assertContains(response, '/static/css/style.css')
 
     def test_user_panel_pages_render_successfully(self):
         routes = [
