@@ -9,15 +9,22 @@
         <h1>Welcome to your StudioFlow Panel</h1>
         <p>
             {% if user.is_authenticated %}
-                Signed in as <strong>{{ user.username }}</strong>. Personalize your workspace theme, accent, and density below.
+                Signed in as <strong>{{ user.first_name|default:user.username }}</strong>
+                {% if user.profile.mobile %} ({{ user.profile.mobile }}){% endif %}.
+                Personalize your workspace theme, accent, and density below.
             {% else %}
-                Personalize your workspace theme, accent color, and layout density—changes apply across StudioFlow.
+                Viewing as guest. Sign in or register to book appointments, or personalize your workspace below.
             {% endif %}
         </p>
     </div>
     <div class="hero-actions">
-        <a href="{% url 'appointments:index' %}" class="btn btn-primary">New Appointment</a>
-        <a href="{% url 'services:list' %}" class="btn btn-outline">Browse Services</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'appointments:index' %}" class="btn btn-primary">New Appointment</a>
+            <a href="{% url 'accounts:logout' %}" class="btn btn-outline">Sign Out</a>
+        {% else %}
+            <a href="{% url 'accounts:login' %}" class="btn btn-primary">Sign In</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-outline">Register</a>
+        {% endif %}
     </div>
 </section>
 

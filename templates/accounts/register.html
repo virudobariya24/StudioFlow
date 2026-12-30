@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="max-w-lg mx-auto my-6">
+    <article class="card border-t-4 border-t-[var(--primary-color)]">
+        <span class="badge">New Member</span>
+        <h1 class="text-2xl font-extrabold mb-1">Create Your Account</h1>
+        <p class="text-sm mb-5">Register with your name, email, mobile number, and password to book sessions.</p>
+
+        <form method="post" class="studio-form" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="message error">
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="form-errors">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary w-full mt-2">Create Account</button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-[var(--border-color)] text-sm text-center">
+            Already have an account?
+            <a href="{% url 'accounts:login' %}" class="font-semibold text-[var(--primary-color)]">Sign In</a>
+        </div>
+    </article>
+</section>
+{% endblock %}

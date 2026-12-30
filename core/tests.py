@@ -77,7 +77,14 @@ class CoreSetupTests(TestCase):
 
         prefill_res = self.client.get(reverse('appointments:index') + '?service=Brand+Lookbook+Shoot')
         self.assertEqual(prefill_res.status_code, 200)
-        self.assertContains(prefill_res, 'value="Brand Lookbook Shoot" selected')
+        self.assertContains(prefill_res, 'Sign in to Book')
+
+        User = get_user_model()
+        user = User.objects.create_user(username='prefill@example.com', email='prefill@example.com', password='Password123!')
+        self.client.force_login(user)
+        auth_prefill_res = self.client.get(reverse('appointments:index') + '?service=Brand+Lookbook+Shoot')
+        self.assertEqual(auth_prefill_res.status_code, 200)
+        self.assertContains(auth_prefill_res, 'value="Brand Lookbook Shoot" selected')
 
     def test_contact_form_valid_and_invalid_submission(self):
         contact_url = reverse('core:contact')
@@ -101,7 +108,29 @@ class CoreSetupTests(TestCase):
         self.assertEqual(good_res.status_code, 200)
         self.assertContains(good_res, 'Thank you, Viraj Dobariya!')
 
+    def test_unauthenticated_user_cannot_book_appointment(self):
+        future_date = (timezone.localdate() + timedelta(days=2)).isoformat()
+        get_res = self.client.get(reverse('appointments:index'))
+        self.assertEqual(get_res.status_code, 200)
+        self.assertContains(get_res, 'Sign In to Book')
+
+        post_res = self.client.post(
+            reverse('appointments:index'),
+            {
+                'customer_name': 'Guest User',
+                'customer_email': 'guest@example.com',
+                'service_name': 'Portrait Photography Session',
+                'preferred_date': future_date,
+            },
+        )
+        self.assertEqual(post_res.status_code, 302)
+        self.assertIn(reverse('accounts:login'), post_res.url)
+
     def test_appointment_request_valid_submission(self):
+        User = get_user_model()
+        user = User.objects.create_user(username='riya@example.com', email='riya@example.com', password='Password123!')
+        self.client.force_login(user)
+
         future_date = (timezone.localdate() + timedelta(days=2)).isoformat()
         response = self.client.post(
             reverse('appointments:index'),
@@ -118,6 +147,10 @@ class CoreSetupTests(TestCase):
         self.assertContains(response, 'Appointment request received for Riya Patel')
 
     def test_appointment_request_invalid_past_date_and_email(self):
+        User = get_user_model()
+        user = User.objects.create_user(username='tester@example.com', email='tester@example.com', password='Password123!')
+        self.client.force_login(user)
+
         past_date = (timezone.localdate() - timedelta(days=1)).isoformat()
         response = self.client.post(
             reverse('appointments:index'),
@@ -131,6 +164,75 @@ class CoreSetupTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Preferred date cannot be in the past.')
         self.assertContains(response, 'Enter a valid email address.')
+
+    def test_user_registration_login_and_otp_password_reset(self):
+        # Invalid registration (bad mobile)
+        bad_reg = self.client.post(
+            reverse('accounts:register'),
+            {
+                'name': 'Viraj',
+                'email': 'viraj@example.com',
+                'mobile': '123',
+                'password': 'StrongPass123!',
+                'confirm_password': 'StrongPass123!',
+            },
+        )
+        self.assertEqual(bad_reg.status_code, 200)
+        self.assertContains(bad_reg, 'Enter a valid 10 to 14 digit mobile number.')
+
+        # Valid registration
+        good_reg = self.client.post(
+            reverse('accounts:register'),
+            {
+                'name': 'Viraj Dobariya',
+                'email': 'viraj@example.com',
+                'mobile': '9876543210',
+                'password': 'StrongPass123!',
+                'confirm_password': 'StrongPass123!',
+            },
+            follow=True,
+        )
+        self.assertEqual(good_reg.status_code, 200)
+        self.assertContains(good_reg, 'Viraj Dobariya')
+        self.assertContains(good_reg, '9876543210')
+
+        # Logout and test OTP forgot password flow
+        self.client.get(reverse('accounts:logout'))
+        forgot_res = self.client.post(
+            reverse('accounts:forgot_password'),
+            {'email': 'viraj@example.com'},
+            follow=True,
+        )
+        self.assertEqual(forgot_res.status_code, 200)
+        otp = self.client.session.get('reset_otp')
+        self.assertTrue(otp)
+
+        # Wrong OTP rejected
+        wrong_otp = self.client.post(reverse('accounts:verify_otp'), {'otp': '000000'})
+        self.assertEqual(wrong_otp.status_code, 200)
+        self.assertContains(wrong_otp, 'Invalid OTP.')
+
+        # Correct OTP redirects to reset password
+        ok_otp = self.client.post(reverse('accounts:verify_otp'), {'otp': otp}, follow=True)
+        self.assertEqual(ok_otp.status_code, 200)
+        self.assertTemplateUsed(ok_otp, 'accounts/reset_password.html')
+
+        # Reset password and sign in with new password
+        reset_res = self.client.post(
+            reverse('accounts:reset_password'),
+            {'new_password': 'NewStrongPass456!', 'confirm_password': 'NewStrongPass456!'},
+            follow=True,
+        )
+        self.assertEqual(reset_res.status_code, 200)
+        self.assertContains(reset_res, 'Password reset successful!')
+
+        login_res = self.client.post(
+            reverse('accounts:login'),
+            {'identifier': 'viraj@example.com', 'password': 'NewStrongPass456!'},
+            follow=True,
+        )
+        self.assertEqual(login_res.status_code, 200)
+        self.assertContains(login_res, 'Welcome back, Viraj Dobariya!')
 
     def test_user_panel_customization_save_and_reset(self):
         panel_url = reverse('accounts:user_panel')
