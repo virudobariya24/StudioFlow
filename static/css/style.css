@@ -714,23 +714,28 @@ body {
 
 /* Footer */
 .site-footer {
-    background-color: var(--surface-color);
-    border-top: 1px solid var(--border-color);
-    padding: 2.25rem 0 1.5rem;
-    color: var(--muted-color);
+    position: relative;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%);
+    color: #e2e8f0;
+    padding: 2.5rem 0 1.5rem;
     font-size: 0.9rem;
+    border-top: 3px solid var(--accent-secondary);
+}
+
+.footer-brand {
+    color: #ffffff;
 }
 
 .footer-links a {
-    color: var(--muted-color);
+    color: #cbd5e1;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .footer-links a:hover {
-    color: var(--primary-color);
-    transform: translateX(2px);
+    color: #67e8f9;
+    transform: translateX(3px);
 }
 
 /* Responsive Breakpoints: Large Tablets / Small Laptops */
