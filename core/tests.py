@@ -232,6 +232,8 @@ class CoreSetupTests(TestCase):
         )
         self.assertEqual(login_res.status_code, 200)
         self.assertContains(login_res, 'Welcome back, Viraj Dobariya!')
+        home_after_login = self.client.get(reverse('core:home'))
+        self.assertContains(home_after_login, 'Viraj Dobariya')
 
     def test_user_panel_customization_save_and_reset(self):
         panel_url = reverse('accounts:user_panel')
