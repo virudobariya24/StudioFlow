@@ -28,7 +28,7 @@
             },
         };
     </script>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5">
     {% block extra_css %}{% endblock %}
 </head>
 <body data-theme="{{ request.session.panel_theme|default:'warm' }}"
@@ -130,6 +130,7 @@
         </div>
     </footer>
 
+    <script src="{% static 'js/password_toggle.js' %}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

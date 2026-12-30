@@ -828,6 +828,39 @@ body {
     padding-left: 1rem;
 }
 
+.password-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-field-wrap .form-control {
+    padding-right: 2.85rem;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: var(--muted-color);
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.password-toggle-btn:hover {
+    color: var(--primary-color);
+    background-color: var(--accent-soft);
+}
+
 /* User Panel */
 .panel-banner {
     background-color: var(--surface-color);
