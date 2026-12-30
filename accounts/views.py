@@ -4,6 +4,7 @@ import time
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, get_user_model, login, logout
+from django.contrib.auth.decorators import login_required
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 
@@ -94,6 +95,17 @@ def user_logout(request):
     logout(request)
     messages.success(request, 'You have been signed out.')
     return redirect('accounts:login')
+
+
+@login_required(login_url='/accounts/login/')
+def user_profile(request):
+    """Display the logged-in user's profile details."""
+    profile = getattr(request.user, 'profile', None)
+    return render(
+        request,
+        'accounts/profile.html',
+        {'profile': profile},
+    )
 
 
 def forgot_password(request):

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="page-header animate-fade-slide-up">
+    <div>
+        <span class="badge badge-blue">Account Details</span>
+        <h1>My Profile</h1>
+        <p>Your registered StudioFlow account information.</p>
+    </div>
+    <div class="hero-actions">
+        <a href="{% url 'appointments:my_appointments' %}" class="btn btn-outline">My Appointments</a>
+        <a href="{% url 'accounts:user_panel' %}" class="btn btn-primary">User Panel</a>
+    </div>
+</section>
+
+<section class="card max-w-2xl">
+    <ul class="panel-list">
+        <li>
+            <span>Full Name</span>
+            <strong>{{ user.first_name|default:user.username }}</strong>
+        </li>
+        <li>
+            <span>Email Address</span>
+            <strong>{{ user.email|default:"Not provided" }}</strong>
+        </li>
+        <li>
+            <span>Mobile Number</span>
+            <strong>{% if profile and profile.mobile %}{{ profile.mobile }}{% else %}Not provided{% endif %}</strong>
+        </li>
+        <li>
+            <span>Account Status</span>
+            <span class="badge badge-green mb-0">Active</span>
+        </li>
+    </ul>
+</section>
+{% endblock %}

@@ -234,6 +234,17 @@ class CoreSetupTests(TestCase):
         self.assertContains(login_res, 'Welcome back, Viraj Dobariya!')
         home_after_login = self.client.get(reverse('core:home'))
         self.assertContains(home_after_login, 'Viraj Dobariya')
+        self.assertContains(home_after_login, 'My Profile')
+        self.assertContains(home_after_login, 'My Appointments')
+        self.assertContains(home_after_login, 'Logout')
+
+        # My Profile & My Appointments pages work for logged-in user
+        profile_res = self.client.get(reverse('accounts:profile'))
+        self.assertEqual(profile_res.status_code, 200)
+        self.assertContains(profile_res, '9876543210')
+
+        my_appts_res = self.client.get(reverse('appointments:my_appointments'))
+        self.assertEqual(my_appts_res.status_code, 200)
 
     def test_user_panel_customization_save_and_reset(self):
         panel_url = reverse('accounts:user_panel')

@@ -28,7 +28,7 @@
             },
         };
     </script>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=6">
     {% block extra_css %}{% endblock %}
 </head>
 <body data-theme="{{ request.session.panel_theme|default:'warm' }}"
@@ -59,24 +59,38 @@
                 <a href="{% url 'appointments:index' %}" class="nav-link {% if request.resolver_match.app_name == 'appointments' %}active{% endif %}">Appointments</a>
                 <a href="{% url 'core:about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a>
                 <a href="{% url 'core:contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact Us</a>
-                {% if not user.is_authenticated %}
+                {% if user.is_authenticated %}
+                    <div class="user-menu" id="user-menu">
+                        <button type="button" class="nav-link nav-cta user-menu-trigger" id="user-menu-toggle" aria-expanded="false" aria-haspopup="true">
+                            <svg class="w-4 h-4 mr-1.5 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 17.8M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>{{ user.first_name|default:user.username }}</span>
+                            <svg class="w-4 h-4 ml-1 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="user-dropdown" role="menu" aria-label="User Menu">
+                            <a href="{% url 'accounts:profile' %}" class="user-dropdown-item" role="menuitem">My Profile</a>
+                            <a href="{% url 'appointments:my_appointments' %}" class="user-dropdown-item" role="menuitem">My Appointments</a>
+                            <a href="{% url 'accounts:user_panel' %}" class="user-dropdown-item" role="menuitem">User Panel</a>
+                            <a href="{% url 'accounts:logout' %}" class="user-dropdown-item user-dropdown-logout" role="menuitem">Logout</a>
+                        </div>
+                    </div>
+                {% else %}
                     <a href="{% url 'accounts:login' %}" class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" title="Sign In">
                         <svg class="w-4 h-4 mr-1.5 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                         </svg>
                         Login
                     </a>
-                {% endif %}
-                <a href="{% url 'accounts:user_panel' %}" class="nav-link nav-cta {% if request.resolver_match.url_name == 'user_panel' %}active{% endif %}">
-                    <svg class="w-4 h-4 mr-1.5 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 17.8M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    {% if user.is_authenticated %}
-                        {{ user.first_name|default:user.username }}
-                    {% else %}
+                    <a href="{% url 'accounts:user_panel' %}" class="nav-link nav-cta {% if request.resolver_match.url_name == 'user_panel' %}active{% endif %}">
+                        <svg class="w-4 h-4 mr-1.5 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 17.8M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
                         User Panel
-                    {% endif %}
-                </a>
+                    </a>
+                {% endif %}
             </nav>
         </div>
     </header>
@@ -140,6 +154,33 @@
     </footer>
 
     <script src="{% static 'js/password_toggle.js' %}"></script>
+    <script>
+    (function () {
+        const menu = document.getElementById('user-menu');
+        const toggle = document.getElementById('user-menu-toggle');
+        if (!menu || !toggle) return;
+
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = menu.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!menu.contains(e.target)) {
+                menu.classList.remove('is-open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                menu.classList.remove('is-open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    })();
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

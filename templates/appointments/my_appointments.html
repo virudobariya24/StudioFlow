@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}My Appointments | StudioFlow{% endblock %}
+
+{% block content %}
+<section class="page-header animate-fade-slide-up">
+    <div>
+        <span class="badge">Your Bookings</span>
+        <h1>My Appointments</h1>
+        <p>Track your upcoming and requested StudioFlow sessions.</p>
+    </div>
+    <a href="{% url 'appointments:index' %}" class="btn btn-primary">New Appointment</a>
+</section>
+
+<section class="card">
+    {% if bookings %}
+        <ul class="panel-list">
+            {% for booking in bookings %}
+                <li>
+                    <div>
+                        <strong>{{ booking.service_name }}</strong>
+                        <small class="block text-[var(--muted-color)]">
+                            Date: {{ booking.preferred_date }} &middot; Name: {{ booking.customer_name }}
+                            {% if booking.notes %}&middot; Notes: {{ booking.notes }}{% endif %}
+                        </small>
+                    </div>
+                    <span class="badge {% if booking.status == 'Confirmed' %}badge-green{% endif %} mb-0">
+                        {{ booking.status }}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="mb-4">You have not booked any appointments yet.</p>
+        <a href="{% url 'appointments:index' %}" class="btn btn-primary">Book Your First Session</a>
+    {% endif %}
+</section>
+{% endblock %}
