@@ -13,6 +13,7 @@ from .forms import (
     PanelCustomizeForm,
     ResetPasswordForm,
     UserLoginForm,
+    UserProfileForm,
     UserRegistrationForm,
     VerifyOTPForm,
 )
@@ -99,12 +100,34 @@ def user_logout(request):
 
 @login_required(login_url='/accounts/login/')
 def user_profile(request):
-    """Display the logged-in user's profile details."""
+    """Display and edit the logged-in user's profile details."""
     profile = getattr(request.user, 'profile', None)
+    if request.method == 'POST':
+        form = UserProfileForm(request.POST, user=request.user)
+        if form.is_valid():
+            request.user.first_name = form.cleaned_data['name'].strip()
+            request.user.email = form.cleaned_data['email']
+            request.user.save(update_fields=['first_name', 'email'])
+            UserProfile.objects.update_or_create(
+                user=request.user,
+                defaults={'mobile': form.cleaned_data['mobile']},
+            )
+            messages.success(request, 'Profile updated successfully.')
+            return redirect('accounts:profile')
+    else:
+        form = UserProfileForm(
+            user=request.user,
+            initial={
+                'name': request.user.first_name or request.user.username,
+                'email': request.user.email,
+                'mobile': profile.mobile if profile else '',
+            },
+        )
+
     return render(
         request,
         'accounts/profile.html',
-        {'profile': profile},
+        {'profile': profile, 'form': form},
     )
 
 

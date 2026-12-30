@@ -238,10 +238,27 @@ class CoreSetupTests(TestCase):
         self.assertContains(home_after_login, 'My Appointments')
         self.assertContains(home_after_login, 'Logout')
 
-        # My Profile & My Appointments pages work for logged-in user
+        # My Profile view & edit + My Appointments pages work for logged-in user
         profile_res = self.client.get(reverse('accounts:profile'))
         self.assertEqual(profile_res.status_code, 200)
         self.assertContains(profile_res, '9876543210')
+
+        bad_profile = self.client.post(
+            reverse('accounts:profile'),
+            {'name': 'Viraj D', 'email': 'viraj@example.com', 'mobile': '12'},
+        )
+        self.assertEqual(bad_profile.status_code, 200)
+        self.assertContains(bad_profile, 'Enter a valid 10 to 14 digit mobile number.')
+
+        edit_profile = self.client.post(
+            reverse('accounts:profile'),
+            {'name': 'Viraj D.', 'email': 'viraj@example.com', 'mobile': '9988776655'},
+            follow=True,
+        )
+        self.assertEqual(edit_profile.status_code, 200)
+        self.assertContains(edit_profile, 'Profile updated successfully.')
+        self.assertContains(edit_profile, 'Viraj D.')
+        self.assertContains(edit_profile, '9988776655')
 
         my_appts_res = self.client.get(reverse('appointments:my_appointments'))
         self.assertEqual(my_appts_res.status_code, 200)

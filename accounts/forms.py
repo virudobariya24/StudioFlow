@@ -161,3 +161,42 @@ class ResetPasswordForm(forms.Form):
         elif new_password:
             validate_password(new_password)
         return cleaned_data
+
+
+class UserProfileForm(forms.Form):
+    """Form for editing the logged-in user's name, email, and mobile number."""
+
+    name = forms.CharField(
+        label='Full Name',
+        max_length=100,
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Your full name'}),
+    )
+    email = forms.EmailField(
+        label='Email Address',
+        widget=forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'you@example.com'}),
+    )
+    mobile = forms.CharField(
+        label='Mobile Number',
+        max_length=15,
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. 9876543210'}),
+    )
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].strip().lower()
+        User = get_user_model()
+        qs = User.objects.filter(email__iexact=email)
+        if self.user is not None:
+            qs = qs.exclude(pk=self.user.pk)
+        if qs.exists():
+            raise forms.ValidationError('Another account already uses this email address.')
+        return email
+
+    def clean_mobile(self):
+        mobile = re.sub(r'\s+', '', self.cleaned_data['mobile'])
+        if not re.fullmatch(r'(\+?\d{10,14})', mobile):
+            raise forms.ValidationError('Enter a valid 10 to 14 digit mobile number.')
+        return mobile
