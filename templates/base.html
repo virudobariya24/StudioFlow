@@ -28,7 +28,7 @@
             },
         };
     </script>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=6">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=7">
     {% block extra_css %}{% endblock %}
 </head>
 <body data-theme="{{ request.session.panel_theme|default:'warm' }}"
@@ -71,24 +71,32 @@
                             </svg>
                         </button>
                         <div class="user-dropdown" role="menu" aria-label="User Menu">
-                            <a href="{% url 'accounts:profile' %}" class="user-dropdown-item" role="menuitem">My Profile</a>
-                            <a href="{% url 'appointments:my_appointments' %}" class="user-dropdown-item" role="menuitem">My Appointments</a>
-                            <a href="{% url 'accounts:user_panel' %}" class="user-dropdown-item" role="menuitem">User Panel</a>
-                            <a href="{% url 'accounts:logout' %}" class="user-dropdown-item user-dropdown-logout" role="menuitem">Logout</a>
+                            <a href="{% url 'accounts:profile' %}" class="user-dropdown-item" role="menuitem">
+                                <svg class="user-dropdown-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                </svg>
+                                <span>My Profile</span>
+                            </a>
+                            <a href="{% url 'appointments:my_appointments' %}" class="user-dropdown-item" role="menuitem">
+                                <svg class="user-dropdown-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span>My Appointments</span>
+                            </a>
+                            <a href="{% url 'accounts:logout' %}" class="user-dropdown-item user-dropdown-logout" role="menuitem">
+                                <svg class="user-dropdown-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/>
+                                </svg>
+                                <span>Logout</span>
+                            </a>
                         </div>
                     </div>
                 {% else %}
-                    <a href="{% url 'accounts:login' %}" class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" title="Sign In">
+                    <a href="{% url 'accounts:login' %}" class="nav-link nav-cta {% if request.resolver_match.url_name == 'login' %}active{% endif %}" title="Sign In">
                         <svg class="w-4 h-4 mr-1.5 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                         </svg>
                         Login
-                    </a>
-                    <a href="{% url 'accounts:user_panel' %}" class="nav-link nav-cta {% if request.resolver_match.url_name == 'user_panel' %}active{% endif %}">
-                        <svg class="w-4 h-4 mr-1.5 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A9 9 0 1118.88 17.8M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        User Panel
                     </a>
                 {% endif %}
             </nav>

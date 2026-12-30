@@ -267,16 +267,25 @@ body {
 .user-dropdown {
     display: none;
     position: absolute;
-    top: calc(100% + 0.5rem);
+    top: calc(100% + 0.45rem);
     right: 0;
-    min-width: 200px;
+    min-width: 215px;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-radius: 0.85rem;
+    border-radius: 0.9rem;
     padding: 0.45rem;
     box-shadow: var(--shadow-md);
     z-index: 80;
     animation: fadeSlideUp 0.2s ease-out both;
+}
+
+.user-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -0.55rem;
+    left: 0;
+    right: 0;
+    height: 0.55rem;
 }
 
 @media (hover: hover) {
@@ -294,13 +303,21 @@ body {
 .user-dropdown-item {
     display: flex;
     align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
     padding: 0.55rem 0.85rem;
-    border-radius: 0.55rem;
+    border-radius: 0.6rem;
     color: var(--text-color);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 600;
     transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.user-dropdown-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 }
 
 .user-dropdown-item:hover {
