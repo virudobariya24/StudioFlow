@@ -15,9 +15,9 @@
 <section class="services-grid">
     {% for service in services %}
         <article class="card service-card">
-            <div class="service-card-body">
-                <div class="service-card-top">
-                    <span class="badge">{{ service.category }}</span>
+            <div>
+                <div class="service-card-banner">
+                    <span class="service-cat-pill">{{ service.category }}</span>
                     <span class="service-duration">{{ service.duration }}</span>
                 </div>
 
@@ -27,13 +27,18 @@
 
                 <p class="service-desc">{{ service.description }}</p>
 
-                <p class="service-specialist">
-                    <strong>Lead Specialist:</strong> {{ service.specialist }}
-                </p>
+                <ul class="service-highlights">
+                    {% for point in service.highlights|slice:":2" %}
+                        <li>{{ point }}</li>
+                    {% endfor %}
+                </ul>
             </div>
 
             <div class="card-meta service-card-footer">
-                <span class="service-price">{{ service.price }}</span>
+                <div>
+                    <span class="service-price-label">Package Price</span>
+                    <span class="service-price">{{ service.price }}</span>
+                </div>
                 <div class="service-actions">
                     <a href="{% url 'services:detail' service.slug %}" class="btn btn-outline">Details</a>
                     <a href="{% url 'appointments:index' %}?service={{ service.name|urlencode }}" class="btn btn-primary">Book Now</a>
