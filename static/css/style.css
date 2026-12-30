@@ -599,6 +599,95 @@ body {
     font-weight: 600;
 }
 
+/* Services Page */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 4px solid var(--primary-color);
+}
+
+.service-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.service-card-top .badge {
+    margin-bottom: 0;
+}
+
+.service-duration {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--bg-accent);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.service-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.service-title a {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.service-title a:hover {
+    color: var(--primary-color);
+}
+
+.service-desc {
+    margin: 0 0 0.85rem 0;
+    font-size: 0.95rem;
+    color: var(--muted-color);
+}
+
+.service-specialist {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--muted-color);
+}
+
+.service-card-footer {
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.service-price {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.service-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Staff Avatar */
 .staff-header {
     display: flex;
