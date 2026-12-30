@@ -180,7 +180,7 @@ class CoreSetupTests(TestCase):
         self.assertEqual(bad_reg.status_code, 200)
         self.assertContains(bad_reg, 'Enter a valid 10 to 14 digit mobile number.')
 
-        # Valid registration
+        # Valid registration redirects to login page
         good_reg = self.client.post(
             reverse('accounts:register'),
             {
@@ -193,11 +193,10 @@ class CoreSetupTests(TestCase):
             follow=True,
         )
         self.assertEqual(good_reg.status_code, 200)
-        self.assertContains(good_reg, 'Viraj Dobariya')
-        self.assertContains(good_reg, '9876543210')
+        self.assertTemplateUsed(good_reg, 'accounts/login.html')
+        self.assertContains(good_reg, 'Account created for Viraj Dobariya! Please sign in to continue.')
 
-        # Logout and test OTP forgot password flow
-        self.client.get(reverse('accounts:logout'))
+        # Test OTP forgot password flow
         forgot_res = self.client.post(
             reverse('accounts:forgot_password'),
             {'email': 'viraj@example.com'},

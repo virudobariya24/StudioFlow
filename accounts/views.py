@@ -81,9 +81,8 @@ def user_register(request):
                 first_name=name,
             )
             UserProfile.objects.create(user=user, mobile=mobile)
-            login(request, user)
-            messages.success(request, f'Account created! Welcome to StudioFlow, {name}.')
-            return redirect('accounts:user_panel')
+            messages.success(request, f'Account created for {name}! Please sign in to continue.')
+            return redirect('accounts:login')
     else:
         form = UserRegistrationForm()
 
