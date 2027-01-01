@@ -343,6 +343,11 @@ body {
         box-shadow: none;
         margin-top: 0.35rem;
     }
+
+    .user-menu-trigger {
+        width: 100%;
+        justify-content: space-between;
+    }
 }
 
 .nav-toggle {
@@ -649,6 +654,7 @@ body {
 }
 
 .card {
+    min-width: 0;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -862,6 +868,7 @@ body {
 .staff-header {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.9rem;
     margin-bottom: 0.85rem;
 }
@@ -1063,6 +1070,8 @@ body[data-theme="midnight"] .site-footer {
         top: 100%;
         left: 0;
         right: 0;
+        max-height: calc(100vh - 4.75rem);
+        overflow-y: auto;
         background-color: var(--surface-color);
         border: 1px solid var(--border-color);
         border-top: none;
@@ -1109,8 +1118,10 @@ body[data-theme="midnight"] .site-footer {
         width: 100%;
     }
 
-    .hero-actions .btn {
+    .hero-actions .btn,
+    .page-header > .btn {
         flex: 1 1 100%;
+        width: 100%;
     }
 
     .card-meta,
@@ -1128,6 +1139,27 @@ body[data-theme="midnight"] .site-footer {
 
     .hero-metrics {
         grid-template-columns: 1fr;
+    }
+
+    .service-card > div:first-child {
+        padding: 1.15rem 1.15rem 0.9rem;
+    }
+
+    .service-card-banner {
+        margin: -1.15rem -1.15rem 1rem -1.15rem;
+    }
+
+    .service-card-footer {
+        padding: 1rem 1.15rem;
+    }
+
+    .service-actions,
+    .service-actions .btn {
+        width: 100%;
+    }
+
+    .admin-main {
+        padding: 1rem 0.75rem 1.75rem;
     }
 
     .brand-text {
